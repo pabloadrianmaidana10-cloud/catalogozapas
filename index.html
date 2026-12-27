@@ -251,6 +251,28 @@ html{scroll-padding-top:110px}
 .depot-payments .payment-label{min-height:0}
 .depot-content h3{font-size:30px}
 }
+
+/* Full-width alternating depot backgrounds. */
+.depot-list{display:block}
+.depot{--depot-accent:#bfa4df;--depot-bg:#19181b;background:var(--depot-bg);color:var(--text);border:0;border-radius:0;overflow:visible;padding:52px 0 64px}
+.depot-2{--depot-bg:#f0ede7;--text:#242126;--muted:#625b65;--depot-accent:#674a80;--line:#cec8d0}
+.depot-3{--depot-bg:#151619;--depot-accent:#bfa4df}
+.depot-topline,.depot-layout{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.depot-topline{padding:0 0 28px;background:transparent;border:0}
+.depot-layout{padding:0;gap:64px}
+.depot-visual img{border:0;border-radius:0}
+.depot-payments{border:0;padding:10px 0 0}
+.depot-payments .payment-credit{border:0}
+.depot-content .btn{border-radius:3px}
+.depot-2 .btn-main{background:#29232f;border-color:#29232f;color:#fff}
+.depot-2 .btn-main:hover,.depot-2 .btn-main:active{background:#493653;border-color:#493653;color:#fff}
+.depot-2 .btn-outline-light{background:transparent;color:#29232f;border-color:#8a808f}
+.depot-2 .btn-outline-light:hover,.depot-2 .btn-outline-light:active{background:#e1dbe6;border-color:#674a80;color:#29232f}
+.depot-2 a:focus-visible{outline-color:#674a80}
+@media(max-width:991px){.depot-topline,.depot-layout{width:calc(100% - 48px)}.depot-layout{gap:32px}}
+@media(max-width:767px){.depot{padding:32px 0 40px}.depot-topline{padding:0 0 24px}.depot-layout{gap:28px}}
+@media(max-width:575px){.depot-topline,.depot-layout{width:calc(100% - 32px)}}
+@media(max-width:399px){.depot-payments .payment-credit{border:0;padding:8px 0 0}}
 </style>
 </head>
 
@@ -312,6 +334,7 @@ html{scroll-padding-top:110px}
 <a href="#deposito-2"><span class="shortcut-number">02</span><span><strong>Liquidaciones</strong><small>DEP 2 · $80.000 c/u en efectivo o transferencia</small></span><span aria-hidden="true">↓</span></a>
 <a href="#deposito-3"><span class="shortcut-number">03</span><span><strong>Catálogo completo</strong><small>DEP 3 · $115.000 c/u en efectivo o transferencia</small></span><span aria-hidden="true">↓</span></a>
 </nav>
+</div>
 <div class="depot-list"><article class="depot depot-1" id="deposito-1" aria-labelledby="depot-title-1">
 <div class="depot-topline"><span>DEPÓSITO 1</span><span>Últimos pares · Últimos talles</span></div>
 <div class="depot-layout">
@@ -379,6 +402,7 @@ html{scroll-padding-top:110px}
                                     class="btn btn-outline-light" aria-label="Ver PDF del depósito 3 en otra pestaña">Ver PDF</a>
                             </div>
 </div></div></article></div>
+<div class="container">
 <section class="quantity-section" aria-labelledby="quantity-title"><div><span class="hero-badge">DESCUENTOS POR CANTIDAD</span><h2 id="quantity-title">Más pares.<br> Mejor precio.</h2><p>Para tu próxima compra o para sumar stock a tu negocio.</p></div><div class="volume-offers">
             <aside class="volume-offer" aria-label="Descuento por cantidad">
                 <p class="offer-condition">COMPRANDO 6 PARES O MÁS</p>
