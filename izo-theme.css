@@ -1,0 +1,62 @@
+
+/* Shared IZO visual system. */
+:root{--bg:#121113;--card:#211d25;--soft:#363039;--text:#f1edf3;--muted:#c3bbc9;--accent:#b498cf;--accent-2:#c6abdf;--line:#4c4352}
+body{background:linear-gradient(180deg,#121113 0,#27232a 700px,#1b191d 1500px);color:var(--text);font-family:"Inter",Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:"Poppins",Arial,Helvetica,sans-serif}
+.navbar{background:#121113;border:0;backdrop-filter:none}
+.navbar-brand{font-family:"Inter",Arial,sans-serif;font-weight:600}
+.hero h1,.shipping-hero h1,.product-info h1{font-family:"Poppins",Arial,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.18}
+.references h2,.products-title,.instagram-copy h2,.shipping-options h2,.shipping-stock h2,.shipping-contact h2,.shipping-method h3{font-weight:500;letter-spacing:-.025em;line-height:1.25}
+.btn-main{background:#b498cf;border:1px solid #b498cf;color:#121113;border-radius:3px;font-family:"Inter",Arial,sans-serif;font-weight:600;box-shadow:none}
+.btn-main:hover,.btn-main:active{background:#cfb7e3;border-color:#cfb7e3;color:#121113;opacity:1}
+.btn-outline-light{border-color:#807587;border-radius:3px;color:#f1edf3;font-weight:500}
+.btn-outline-light:hover{background:#2b2530;border-color:#c8b8d2;color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid #d0b7e2;outline-offset:5px}
+.hero-image,.shipping-photo img,.instagram-preview{border:0;border-radius:0}
+.badge-soft{background:none;border:0;border-radius:0;padding:0;color:var(--accent-2);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.photo-link{border:0;border-radius:3px;box-shadow:none;background:var(--card)}
+.photo-link:hover{transform:none}
+.instagram-section{background:linear-gradient(180deg,transparent,#363039,transparent);padding:48px 0}
+.instagram-panel{background:none;border:0;border-radius:0;padding:0;gap:48px}
+.instagram-eyebrow{color:var(--accent-2)}
+.references{padding:48px 0;background:linear-gradient(180deg,transparent,#302a33,transparent)}
+.references-panel{background:none;border:0;border-radius:0;padding:0}
+.reference-card{background:#363039;border:0;border-radius:3px;color:#d0b7e2}
+.reference-card img{border-radius:0;background:#211d25}
+.references-arrow,.viewer-close,.viewer-arrow,.viewer-button{background:#363039;border-color:#6d6075;border-radius:3px}
+.references-dot[aria-current="true"]::after{background:#c6abdf}
+.photo-viewer,dialog{background:#1b191d;border:1px solid #4c4352;border-radius:4px;color:var(--text)}
+.gallery-section{padding-top:48px}
+.product{background:none;border:0;border-radius:0;padding:24px 0;gap:48px}
+.main-photo{background:#211d25;border-radius:3px}
+.thumbnail{background:#211d25;border-radius:3px}
+.thumbnail[aria-current="true"]{border-color:#c6abdf}
+.product-info{min-width:0}
+.product-info h1{overflow-wrap:break-word}
+.sizes span{background:#363039;border:0;border-radius:3px;font-weight:500;color:#f1edf3}
+.model-card>img{border:0;border-radius:3px;background:#211d25}
+.model-caption h3{font-weight:500}
+.model-sizes strong{color:#e3dbe9}
+.price-banner{border-color:#6d6075}
+.shipping-method{border:0;padding-top:22px}
+.shipping-grid{gap:36px}
+.shipping-options{background:linear-gradient(180deg,transparent,#363039,transparent);padding:40px 0 60px}
+.shipping-stock{border:0;background:none;padding:36px 0}
+.shipping-contact{background:linear-gradient(180deg,transparent,#211d25);padding:48px 0 64px}
+.whatsapp-float{border-radius:5px;box-shadow:none;font-family:"Inter",Arial,sans-serif;font-size:13px;font-weight:600}
+footer{border:0}
+@media(max-width:767px){
+.instagram-panel{padding:0;gap:28px}
+.references-panel{padding:0}
+.instagram-section,.references{padding:32px 0}
+.product{padding:16px 0;gap:24px}
+.product-info{padding:8px 0}
+.shipping-options{padding:28px 0 36px}
+.shipping-contact{padding:32px 0 48px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.btn-main,.btn-outline-light{transition:background-color .2s,color .2s,border-color .2s}
+.izo-reveal{animation:izo-reveal .6s ease-out both}
+@keyframes izo-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+}
