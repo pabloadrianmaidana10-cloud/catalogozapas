@@ -361,6 +361,24 @@ h1,h2,h3,h4,h5,h6{font-family:"Poppins",Arial,Helvetica,sans-serif}
 .section-title,.catalog-intro .section-title,.depot-content h3,.quantity-section h2,.trust-panel h2,.cta-box h2{font-weight:500;letter-spacing:-.025em;line-height:1.2}
 .whatsapp-option h3{font-weight:500;letter-spacing:-.02em;line-height:1.3}
 @media(max-width:767px){.hero h1{letter-spacing:-.03em}}
+
+/* Softer tonal sections with gradual transitions. */
+.catalogos{--text:#f1edf3;--muted:#c3bbc9;--line:#4c4352;--accent-2:#c6abdf;background:linear-gradient(to bottom,#121113 0,#27232a 180px);color:var(--text)}
+.depot-shortcuts a:hover{color:#d5bfe7}
+.shortcut-number{color:#c6abdf}
+.depot-1{background:linear-gradient(to bottom,#27232a 0,#1b191d 100px);--depot-bg:#1b191d}
+.depot-2{--text:#f1edf3;--muted:#c3bbc9;--line:#534958;--depot-accent:#d0b7e2;--depot-bg:#363039;background:linear-gradient(to bottom,#1b191d 0,#363039 110px,#363039 calc(100% - 110px),#121113 100%);padding-block:112px}
+.depot-2 .btn-main{background:#b498cf;border-color:#b498cf;color:#121113}
+.depot-2 .btn-main:hover,.depot-2 .btn-main:active{background:#cfb7e3;border-color:#cfb7e3;color:#121113}
+.depot-2 .btn-outline-light{background:transparent;color:#f1edf3;border-color:#9e8daa}
+.depot-2 .btn-outline-light:hover,.depot-2 .btn-outline-light:active{background:#49404f;border-color:#c8b8d2;color:#fff}
+.depot-2 a:focus-visible{outline-color:#d0b7e2}
+.depot-3{background:linear-gradient(to bottom,#121113 0,#121113 calc(100% - 100px),#27232a 100%)}
+.quantity-section .offer-discount strong{color:#d0b7e2}
+.info-section{--text:#f1edf3;--muted:#c3bbc9;--line:#4c4352;--accent-2:#c6abdf;background:#27232a;color:var(--text)}
+.trust-section{background:linear-gradient(to bottom,#27232a,#211d25)}
+.cta{background:linear-gradient(to bottom,#211d25 0,#121113 120px)}
+@media(max-width:767px){.depot-2{padding-block:80px}}
 </style>
 </head>
 
