@@ -46,6 +46,10 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 .viewer-button{min-width:48px;min-height:48px;background:#232323;border:1px solid #555;border-radius:10px;color:white;font-size:24px}
 @media(max-width:767px){header.hero{padding:32px 0 24px}.product{grid-template-columns:minmax(0,1fr);padding:14px;gap:20px}.main-photo img{height:350px}.product-info{padding:8px}.navbar-brand{font-size:16px}.navbar .btn{font-size:13px;padding:10px 14px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="izo-theme.css">
 </head>
 <body>
 <nav class="navbar sticky-top" aria-label="Navegación principal"><div class="container">
@@ -91,4 +95,5 @@ viewer.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventD
 viewer.addEventListener('close',function(){document.body.style.overflow=overflow;link.focus();});
 }());
 </script>
+<script src="izo-motion.js" defer></script>
 </body></html>

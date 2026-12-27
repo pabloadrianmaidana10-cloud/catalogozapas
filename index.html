@@ -8,6 +8,9 @@
     <meta name="description"
         content="Catálogos de zapatillas G5 para revendedores y mayoristas. Accedé a modelos con y sin precios, stock actualizado y contacto directo por WhatsApp.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600&amp;display=swap" rel="stylesheet">
     <style>
 
 :root{--bg:#111012;--card:#19181b;--soft:#232126;--text:#f2f0f4;--muted:#b1adb6;--accent:#9370bf;--accent-2:#aa8bd8;--line:#302d34}
@@ -120,19 +123,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
 .whatsapp-float{bottom:16px;right:16px}
 }
 
-/* Shared rows keep titles, descriptions, prices and actions aligned across cards. */
-@media(min-width:768px){
-.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;margin:0}
-.catalog-grid>[class*="col-"]{display:contents}
-.catalog-grid .catalog-card{display:grid;grid-template-rows:subgrid;grid-row:span 7;min-width:0;margin-bottom:32px}
-.catalog-grid .catalog-body{display:grid;grid-template-rows:subgrid;grid-row:span 6;min-width:0;padding-top:22px}
-.catalog-grid .catalog-card>img{aspect-ratio:4/5;object-fit:contain}
-.catalog-grid .catalog-body>.btn{align-self:start}
-}
-@media(min-width:992px){
-.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
 .whatsapp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
 .whatsapp-option{display:flex;flex-direction:column;min-width:0}
 .whatsapp-option + .whatsapp-option{border-left:1px solid #304b3a;padding-left:32px}
@@ -157,7 +147,243 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
 .navbar .brand-logo{display:inline-flex;align-items:center;flex-shrink:0;max-width:none;padding:0}
 .brand-logo img{display:block;width:158px;height:auto}
 @media(max-width:575px){.brand-logo img{width:132px}}
-    </style>
+    
+/* Landing page: one complete section per depot. */
+html{scroll-padding-top:110px}
+.hero{padding:70px 0 76px}
+.hero h1{font-size:clamp(36px,4.4vw,60px);line-height:1.08;letter-spacing:-2px;max-width:620px}
+.hero p{font-size:16px;max-width:510px}
+.hero-image{border-radius:10px}
+.hero .btn-channel{background:transparent;border-color:#426a4f;color:#9ae0b3}
+.hero .btn-channel:hover{background:#1a2a20;color:#c6f8d7}
+.catalogos{padding:64px 0 0;border-top:1px solid var(--line)}
+.catalog-intro{max-width:720px}
+.catalog-intro .hero-badge{margin-bottom:16px}
+.catalog-intro .section-title{font-size:clamp(34px,4vw,48px);letter-spacing:-1.5px}
+.catalog-intro .section-text{font-size:15px;margin-bottom:32px}
+.depot-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 40px;border-block:1px solid var(--line)}
+.depot-shortcuts a{display:flex;align-items:center;gap:14px;color:var(--text);text-decoration:none;padding:22px 18px;min-width:0}
+.depot-shortcuts a:first-child{padding-left:0}
+.depot-shortcuts a+a{border-left:1px solid var(--line)}
+.shortcut-number{font-size:12px;color:var(--accent-2)}
+.depot-shortcuts a>span:nth-child(2){flex:1;min-width:0}
+.depot-shortcuts strong{display:block;font-size:15px;font-weight:600}
+.depot-shortcuts small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.depot-shortcuts a:hover{background:#211d28}
+.depot-list{display:grid;gap:40px}
+.depot{--depot-accent:#b79bdc;min-width:0;background:#19161e;border:1px solid #3a3144;border-radius:10px;overflow:hidden}
+.depot-2{--depot-accent:#c7b9a7;background:#1c1a18;border-color:#403b34}
+.depot-3{--depot-accent:#b4bdcf;background:#16191f;border-color:#333c4a}
+.depot-topline{display:flex;justify-content:space-between;gap:20px;padding:18px 32px;border-bottom:1px solid #ffffff14;background:#ffffff03}
+.depot-topline>span:first-child{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--depot-accent)}
+.depot-topline>span:last-child{font-size:12px;color:var(--muted)}
+.depot-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:48px;padding:32px}
+.depot-visual{min-width:0}
+.depot-visual img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:5px}
+.depot-content{min-width:0;padding:8px 0}
+.depot-kicker{display:block;font-size:11px;letter-spacing:1.4px;color:var(--depot-accent);margin-bottom:12px}
+.depot-content h3{font-size:clamp(28px,3.3vw,42px);font-weight:600;line-height:1.13;letter-spacing:-1.2px;margin:0 0 16px}
+.depot-description{font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 26px;max-width:450px}
+.depot-payments{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #ffffff1c;padding:22px 0;gap:22px}
+.depot-payments .payment-option{padding:0;margin:0;border:0;background:transparent;border-radius:0}
+.depot-payments .payment-credit{border-left:1px solid #ffffff1c;padding-left:22px}
+.depot-payments .payment-label{font-size:12px;min-height:36px;margin-bottom:6px}
+.depot-payments .payment-amount strong{font-size:clamp(25px,2.6vw,34px);font-weight:600}
+.depot-payments .payment-amount>span{font-size:12px}
+.depot-payments .payment-installments{font-size:12px;color:var(--depot-accent)}
+.depot-content>.payment-note{font-size:11px;line-height:1.6;color:var(--muted);margin:14px 0 24px}
+.depot-content .catalog-actions{grid-template-columns:1fr 1fr;gap:12px}
+.depot-content .catalog-actions .btn{min-height:50px}
+.depot-content>.btn{min-height:48px;display:flex;justify-content:center;align-items:center;font-size:13px}
+.quantity-section{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:64px;padding:80px 0 54px}
+.quantity-section h2{font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1.1;letter-spacing:-1px;margin:0 0 16px}
+.quantity-section .hero-badge{margin-bottom:16px}
+.quantity-section>div>p{font-size:14px;color:var(--muted);max-width:300px;margin:0}
+.quantity-section .volume-offer{display:block;padding:22px 0;margin:0}
+.quantity-section .offer-condition{font-size:11px;margin-bottom:8px}
+.quantity-section .offer-discount{font-size:26px}
+.info-section{padding:0 0 40px}
+.info-section>.container{border:0;padding-top:0}
+.depot-explainer{border-block:1px solid var(--line)}
+.depot-explainer summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;font-size:17px;list-style:none}
+.depot-explainer summary::-webkit-details-marker{display:none}
+.depot-explainer summary>span{font-size:24px;color:var(--accent-2)}
+.depot-explainer[open] summary>span{transform:rotate(45deg)}
+.explainer-content{color:var(--muted);font-size:14px;line-height:1.8;padding:0 0 14px;max-width:900px}
+.trust-section{padding:16px 0 40px}
+.trust-panel{padding-block:36px;border-top:0}
+.cta{padding:16px 0 80px}
+.cta-box{padding:40px;border-radius:10px}
+@media(max-width:991px){
+.hero{padding:42px 0 50px}
+.depot-layout{gap:28px;padding:24px}
+.depot-topline{padding-inline:24px}
+.depot-shortcuts a{padding:18px 12px;gap:10px}
+.depot-payments{gap:14px}
+.depot-payments .payment-credit{padding-left:14px}
+.quantity-section{gap:36px}
+}
+@media(max-width:767px){
+.catalogos{padding-top:36px}
+.depot-shortcuts{grid-template-columns:1fr;margin-bottom:28px}
+.depot-shortcuts a,.depot-shortcuts a:first-child{padding:16px 0}
+.depot-shortcuts a+a{border-left:0;border-top:1px solid var(--line)}
+.depot-list{gap:28px}
+.depot-layout{grid-template-columns:1fr;gap:26px;padding:22px}
+.depot-visual{width:100%;max-width:480px;margin-inline:auto}
+.depot-topline{padding:16px 22px;gap:10px}
+.depot-topline>span:last-child{font-size:11px;text-align:right}
+.depot-content{padding:0}
+.depot-content h3{font-size:34px}
+.depot-payments .payment-amount strong{font-size:30px}
+.quantity-section{grid-template-columns:1fr;gap:24px;padding:46px 0 34px}
+.quantity-section h2 br{display:none}
+.quantity-section h2 br::after{content:" "}
+.quantity-section h2{max-width:310px}
+.quantity-section>div>p{max-width:440px}
+.quantity-section .volume-offer{padding:20px 0}
+.quantity-section .offer-discount{font-size:24px}
+.cta-box{padding:26px 22px}
+.cta{padding-bottom:56px}
+}
+@media(max-width:399px){
+.depot-layout{padding:18px}
+.depot-topline{padding:14px 18px;flex-wrap:wrap}
+.depot-payments{grid-template-columns:1fr;gap:18px}
+.depot-payments .payment-credit{padding:18px 0 0;border-left:0;border-top:1px solid #ffffff1c}
+.depot-payments .payment-label{min-height:0}
+.depot-content h3{font-size:30px}
+}
+
+/* Full-width alternating depot backgrounds. */
+.depot-list{display:block}
+.depot{--depot-accent:#bfa4df;--depot-bg:#19181b;background:var(--depot-bg);color:var(--text);border:0;border-radius:0;overflow:visible;padding:52px 0 64px}
+.depot-2{--depot-bg:#f0ede7;--text:#242126;--muted:#625b65;--depot-accent:#674a80;--line:#cec8d0}
+.depot-3{--depot-bg:#151619;--depot-accent:#bfa4df}
+.depot-topline,.depot-layout{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.depot-topline{padding:0 0 28px;background:transparent;border:0}
+.depot-layout{padding:0;gap:64px}
+.depot-visual img{border:0;border-radius:0}
+.depot-payments{border:0;padding:10px 0 0}
+.depot-payments .payment-credit{border:0}
+.depot-content .btn{border-radius:3px}
+.depot-2 .btn-main{background:#29232f;border-color:#29232f;color:#fff}
+.depot-2 .btn-main:hover,.depot-2 .btn-main:active{background:#493653;border-color:#493653;color:#fff}
+.depot-2 .btn-outline-light{background:transparent;color:#29232f;border-color:#8a808f}
+.depot-2 .btn-outline-light:hover,.depot-2 .btn-outline-light:active{background:#e1dbe6;border-color:#674a80;color:#29232f}
+.depot-2 a:focus-visible{outline-color:#674a80}
+@media(max-width:991px){.depot-topline,.depot-layout{width:calc(100% - 48px)}.depot-layout{gap:32px}}
+@media(max-width:767px){.depot{padding:32px 0 40px}.depot-topline{padding:0 0 24px}.depot-layout{gap:28px}}
+@media(max-width:575px){.depot-topline,.depot-layout{width:calc(100% - 32px)}}
+@media(max-width:399px){.depot-payments .payment-credit{border:0;padding:8px 0 0}}
+
+/* IZO: charcoal, warm white and muted violet landing. */
+:root{--bg:#121113;--card:#1d1b20;--soft:#29262d;--text:#f5f2f7;--muted:#bdb7c3;--accent:#b498cf;--accent-2:#c6abdf;--line:#39343e}
+body{background:var(--bg)}
+.navbar{background:#121113;border:0;padding-block:24px}
+.nav-link:hover{color:#c6abdf!important}
+a:focus-visible,button:focus-visible{outline-color:#88649f}
+.hero{padding:72px 0 96px;background:#121113}
+.hero h1{font-weight:600;letter-spacing:-2px}
+.hero-badge{color:var(--accent-2)}
+.hero-image{border:0;border-radius:0;background:transparent}
+.hero-image img{display:block;width:100%;height:auto}
+.btn{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn-main{background:#b498cf;border-color:#b498cf;color:#121113;border-radius:3px}
+.btn-main:hover,.btn-main:active{background:#cfb7e3;border-color:#cfb7e3;color:#121113;transform:translateY(-2px)}
+.btn-outline-light{border-color:#807587;color:#f5f2f7;border-radius:3px}
+.btn-outline-light:hover{background:#2b2530;border-color:#c8b8d2;color:#fff}
+.catalogos{--text:#252128;--muted:#68616d;--line:#dad3de;--accent-2:#78598e;background:#f3f0ec;color:var(--text);border:0;padding-top:72px}
+.catalog-intro{max-width:780px}
+.catalog-intro .section-title{font-size:clamp(36px,4.5vw,54px)}
+.depot-shortcuts{border:0;gap:32px;margin-bottom:52px}
+.depot-shortcuts a,.depot-shortcuts a:first-child{padding:18px 0;border:0}
+.depot-shortcuts a+a{border:0}
+.depot-shortcuts a:hover{background:transparent;color:#68457e}
+.shortcut-number{color:#78598e}
+.depot{--text:#f5f2f7;--muted:#bdb7c3;--depot-accent:#c6abdf;--depot-bg:#1b191d;--line:#39343e;padding:72px 0 80px}
+.depot-2{--text:#252128;--muted:#68616d;--depot-accent:#78598e;--depot-bg:#f3f0ec;--line:#dad3de}
+.depot-3{--text:#f5f2f7;--muted:#bdb7c3;--depot-accent:#c6abdf;--depot-bg:#121113;--line:#39343e}
+.depot-topline{padding-bottom:32px}
+.depot-layout{gap:72px}
+.depot-content h3{font-size:clamp(32px,3.6vw,46px)}
+.depot-description{max-width:470px}
+.depot-2 .btn-main{background:#252128;border-color:#252128;color:#fff}
+.depot-2 .btn-main:hover,.depot-2 .btn-main:active{background:#403348;border-color:#403348;color:#fff}
+.depot-2 .btn-outline-light{color:#252128;border-color:#827487}
+.depot-2 .btn-outline-light:hover,.depot-2 .btn-outline-light:active{color:#252128;background:#e8e0ec;border-color:#78598e}
+.depot-2 a:focus-visible{outline-color:#78598e}
+.quantity-section{padding:80px 0}
+.quantity-section .volume-offer{border:0;padding:18px 0}
+.quantity-section .offer-discount strong{color:#78598e}
+.info-section{--text:#252128;--muted:#68616d;--line:#dad3de;--accent-2:#78598e;background:#f3f0ec;color:var(--text);padding:0 0 64px}
+.depot-explainer{border-top:0}
+.trust-section{background:#211d25;padding:64px 0}
+.trust-panel{border:0;padding:0}
+.cta{background:#121113;padding:72px 0}
+.cta-box{background:transparent;border:0;border-radius:0;padding:0}
+.whatsapp-option + .whatsapp-option{border-color:#39343e}
+.whatsapp-save{border-color:#39343e}
+footer{background:#121113;border:0}
+@media(min-width:768px){
+.depot-2 .depot-visual{grid-column:2;grid-row:1}
+.depot-2 .depot-content{grid-column:1;grid-row:1}
+}
+@media(max-width:991px){
+.hero{padding:40px 0 56px}
+.depot-layout{gap:36px}
+}
+@media(max-width:767px){
+.hero h1{font-size:clamp(36px,7vw,52px);letter-spacing:-1.3px}
+.catalogos{padding-top:44px}
+.depot-shortcuts{gap:0;margin-bottom:28px}
+.depot-shortcuts a,.depot-shortcuts a:first-child{padding:12px 0}
+.depot{padding:40px 0 48px}
+.depot-layout{gap:30px}
+.depot-topline{padding-bottom:24px}
+.quantity-section{padding:44px 0}
+.trust-section{padding:40px 0}
+.cta{padding:44px 0}
+.cta-box{padding:0}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.izo-enter{animation:izo-enter .65s ease-out both}
+@keyframes izo-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn-main:hover{transform:none}}
+
+
+/* Reference typography: Poppins headings and Inter reading text. */
+body{font-family:"Inter",Arial,Helvetica,sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:"Poppins",Arial,Helvetica,sans-serif}
+.hero h1{font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.section-title,.catalog-intro .section-title,.depot-content h3,.quantity-section h2,.trust-panel h2,.cta-box h2{font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.whatsapp-option h3{font-weight:500;letter-spacing:-.02em;line-height:1.3}
+@media(max-width:767px){.hero h1{letter-spacing:-.03em}}
+
+/* Softer tonal sections with gradual transitions. */
+.catalogos{--text:#f1edf3;--muted:#c3bbc9;--line:#4c4352;--accent-2:#c6abdf;background:linear-gradient(to bottom,#121113 0,#27232a 180px);color:var(--text)}
+.depot-shortcuts a:hover{color:#d5bfe7}
+.shortcut-number{color:#c6abdf}
+.depot-1{background:linear-gradient(to bottom,#27232a 0,#1b191d 100px);--depot-bg:#1b191d}
+.depot-2{--text:#f1edf3;--muted:#c3bbc9;--line:#534958;--depot-accent:#d0b7e2;--depot-bg:#363039;background:linear-gradient(to bottom,#1b191d 0,#363039 110px,#363039 calc(100% - 110px),#121113 100%);padding-block:112px}
+.depot-2 .btn-main{background:#b498cf;border-color:#b498cf;color:#121113}
+.depot-2 .btn-main:hover,.depot-2 .btn-main:active{background:#cfb7e3;border-color:#cfb7e3;color:#121113}
+.depot-2 .btn-outline-light{background:transparent;color:#f1edf3;border-color:#9e8daa}
+.depot-2 .btn-outline-light:hover,.depot-2 .btn-outline-light:active{background:#49404f;border-color:#c8b8d2;color:#fff}
+.depot-2 a:focus-visible{outline-color:#d0b7e2}
+.depot-3{background:linear-gradient(to bottom,#121113 0,#121113 calc(100% - 100px),#27232a 100%)}
+.quantity-section .offer-discount strong{color:#d0b7e2}
+.info-section{--text:#f1edf3;--muted:#c3bbc9;--line:#4c4352;--accent-2:#c6abdf;background:#27232a;color:var(--text)}
+.trust-section{background:linear-gradient(to bottom,#27232a,#211d25)}
+.cta{background:linear-gradient(to bottom,#211d25 0,#121113 120px)}
+@media(max-width:767px){.depot-2{padding-block:80px}}
+
+/* One clear cash/transfer price per depot. */
+.depot-payments{grid-template-columns:1fr;padding:10px 0 0;margin-bottom:28px}
+.depot-payments .payment-label{min-height:0}
+</style>
 </head>
 
 <body>
@@ -182,11 +408,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
         </div>
     </nav>
 
+    <main>
     <section class="hero">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-                    <span class="hero-badge">Catálogos · PDFs · Descargas</span>
+                    <span class="hero-badge">PARA VOS Y PARA TU NEGOCIO</span>
                     <h1>Zapatillas importadas, la mejor calidad al mejor precio.</h1>
                     <p>
                         Más de 500 modelos de zapatillas G5 y stock actualizado todas las semanas. Comprá para vos o para revender, con precios mayoristas desde 1 par y descuentos por cantidad.
@@ -206,9 +433,69 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
         </div>
     </section>
 
-    <section class="catalogos" id="catalogos-precio">
-        <div class="container">
-            <div class="volume-offers">
+    <section class="catalogos" id="catalogos-precio" aria-labelledby="catalog-title">
+<div class="container">
+<div class="catalog-intro"><span class="hero-badge">TRES DEPÓSITOS. MÁS OPCIONES.</span>
+<h2 class="section-title" id="catalog-title">Elegí tu catálogo</h2>
+<p class="section-text">Modelos y talles disponibles en cada PDF. Sin precios ni datos nuestros, listos para compartir con tus clientes.</p>
+</div>
+<nav class="depot-shortcuts" aria-label="Elegir depósito">
+<a href="#deposito-1"><span class="shortcut-number">01</span><span><strong>Mega Liquidaciones</strong><small>DEP 1 · $50.000 c/u en efectivo o transferencia</small></span><span aria-hidden="true">↓</span></a>
+<a href="#deposito-2"><span class="shortcut-number">02</span><span><strong>Liquidaciones</strong><small>DEP 2 · $85.000 c/u en efectivo o transferencia</small></span><span aria-hidden="true">↓</span></a>
+<a href="#deposito-3"><span class="shortcut-number">03</span><span><strong>Catálogo completo</strong><small>DEP 3 · $120.000 c/u en efectivo o transferencia</small></span><span aria-hidden="true">↓</span></a>
+</nav>
+</div>
+<div class="depot-list"><article class="depot depot-1" id="deposito-1" aria-labelledby="depot-title-1">
+<div class="depot-topline"><span>DEPÓSITO 1</span><span>Últimos pares · Últimos talles</span></div>
+<div class="depot-layout">
+<div class="depot-visual"><img src="img/dep1-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 1" loading="lazy"></div>
+<div class="depot-content"><span class="depot-kicker">CATÁLOGO 01</span><h3 id="depot-title-1">Mega Liquidaciones</h3>
+<p class="depot-description">Modelos en liquidación por últimas unidades y talles disponibles.</p>
+<div class="depot-payments"><div class="payment-option payment-cash">
+                                <span class="payment-label">Efectivo o transferencia</span>
+                                <div class="payment-amount"><strong>$50.000</strong><span>c/u</span></div>
+                            </div></div>
+<div class="catalog-actions">
+                                <a href="archivos/StockLiquidaciones.pdf" download class="btn btn-main">Descargar PDF</a>
+                                <a href="archivos/StockLiquidaciones.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 1 en otra pestaña">Ver PDF</a>
+                            </div>
+                            <a href="stock-mega-liquidaciones.html" class="btn btn-outline-light w-100 mt-3">Ver fotos y talles</a>
+</div></div></article>
+<article class="depot depot-2" id="deposito-2" aria-labelledby="depot-title-2">
+<div class="depot-topline"><span>DEPÓSITO 2</span><span>Modelos exclusivos</span></div>
+<div class="depot-layout">
+<div class="depot-visual"><img src="img/dep2-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 2" loading="lazy"></div>
+<div class="depot-content"><span class="depot-kicker">CATÁLOGO 02</span><h3 id="depot-title-2">Liquidaciones</h3>
+<p class="depot-description">Una selección de modelos exclusivos en liquidación, con variedad de talles.</p>
+<div class="depot-payments"><div class="payment-option payment-cash">
+                                <span class="payment-label">Efectivo o transferencia</span>
+                                <div class="payment-amount"><strong>$85.000</strong><span>c/u</span></div>
+                            </div></div>
+<div class="catalog-actions">
+                                <a href="archivos/Dep2stockLiq.pdf" download class="btn btn-main">Descargar PDF</a>
+                                <a href="archivos/Dep2stockLiq.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 2 en otra pestaña">Ver PDF</a>
+                            </div>
+</div></div></article>
+<article class="depot depot-3" id="deposito-3" aria-labelledby="depot-title-3">
+<div class="depot-topline"><span>DEPÓSITO 3</span><span>Más de 400 modelos</span></div>
+<div class="depot-layout">
+<div class="depot-visual"><img src="img/dep3-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 3" loading="lazy"></div>
+<div class="depot-content"><span class="depot-kicker">CATÁLOGO 03</span><h3 id="depot-title-3">Catálogo completo</h3>
+<p class="depot-description">Nuestra mayor variedad de modelos y talles para elegir tus próximas zapatillas.</p>
+<div class="depot-payments"><div class="payment-option payment-cash">
+                                <span class="payment-label">Efectivo o transferencia</span>
+                                <div class="payment-amount"><strong>$120.000</strong><span>c/u</span></div>
+                            </div></div>
+<div class="catalog-actions">
+                                <a href="archivos/StockCompletoDep3.pdf" download class="btn btn-main">Descargar PDF</a>
+                                <a href="archivos/StockCompletoDep3.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 3 en otra pestaña">Ver PDF</a>
+                            </div>
+</div></div></article></div>
+<div class="container">
+<section class="quantity-section" aria-labelledby="quantity-title"><div><span class="hero-badge">DESCUENTOS POR CANTIDAD</span><h2 id="quantity-title">Más pares.<br> Mejor precio.</h2><p>Para tu próxima compra o para sumar stock a tu negocio.</p></div><div class="volume-offers">
             <aside class="volume-offer" aria-label="Descuento por cantidad">
                 <p class="offer-condition">COMPRANDO 6 PARES O MÁS</p>
                 <p class="offer-discount"><strong>$5.000 de descuento</strong> por par</p>
@@ -217,125 +504,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
                 <p class="offer-condition">COMPRANDO 12 PARES O MÁS</p>
                 <p class="offer-discount"><strong>$10.000 de descuento</strong> por par</p>
             </aside>
-            </div>
-            <h2 class="section-title">Elegí tu catálogo</h2>
-            <p class="section-text">
-                Modelos y talles disponibles en cada PDF. Sin precios ni datos nuestros, listos para compartir con tus clientes.
-            </p>
-
-            <div class="row g-4 catalog-grid">
-                <div class="col-md-6 col-lg-4">
-                    <div class="catalog-card">
-                        <img src="img/dep1-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 1" loading="lazy">
-                        <div class="catalog-body">
-                            <h3>DEP 1 MEGA LIQUIDACIONES</h3>
-                            <p class="catalog-description">Liquidaciones por ultimos talles y ultimos modelos</p>
-                            <div class="payment-option payment-cash">
-                                <span class="payment-label">Efectivo o transferencia</span>
-                                <div class="payment-amount"><strong>$50.000</strong><span>c/u</span></div>
-                            </div>
-                            <div class="payment-option payment-credit">
-                                <span class="payment-label">Tarjeta de crédito</span>
-                                <div class="payment-amount"><strong>$86.000</strong><span>c/u</span></div>
-                                <span class="payment-installments">Hasta 6 cuotas sin interés</span>
-                                <span class="payment-note">Mediante Link de Pago de Mercado Pago (Tu Compra 100% Protegida)</span>
-                            </div>
-                            <div class="catalog-actions">
-                                <a href="archivos/StockLiquidaciones.pdf" download class="btn btn-main">Descargar PDF</a>
-                                <a href="archivos/StockLiquidaciones.pdf" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 1 en otra pestaña">Ver PDF</a>
-                            </div>
-                            <a href="stock-mega-liquidaciones.html" class="btn btn-outline-light w-100 mt-3">Ver fotos y talles</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="catalog-card">
-                        <img src="img/dep2-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 2" loading="lazy">
-                        <div class="catalog-body">
-                            <h3>DEP 2 LIQUIDACIONES</h3>
-                            <p class="catalog-description">Liquidaciones de modelos exclusivos, variedad de modelos</p>
-                            <div class="payment-option payment-cash">
-                                <span class="payment-label">Efectivo o transferencia</span>
-                                <div class="payment-amount"><strong>$80.000</strong><span>c/u</span></div>
-                            </div>
-                            <div class="payment-option payment-credit">
-                                <span class="payment-label">Tarjeta de crédito</span>
-                                <div class="payment-amount"><strong>$118.000</strong><span>c/u</span></div>
-                                <span class="payment-installments">Hasta 6 cuotas sin interés</span>
-                                <span class="payment-note">Mediante Link de Pago de Mercado Pago (Tu Compra 100% Protegida)</span>
-                            </div>
-                            <div class="catalog-actions">
-                                <a href="archivos/Dep2stockLiq.pdf" download class="btn btn-main">Descargar PDF</a>
-                                <a href="archivos/Dep2stockLiq.pdf" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 2 en otra pestaña">Ver PDF</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="catalog-card">
-                        <img src="img/dep3-listadeprecios.png" alt="Catálogo zapatillas G5 depósito 3" loading="lazy">
-                        <div class="catalog-body">
-                            <h3>DEP COMPLETO 2026</h3>
-                            <p class="catalog-description">Accedé al catálogo mas completo con mas de 400 modelos disponibles</p>
-                            <div class="payment-option payment-cash">
-                                <span class="payment-label">Efectivo o transferencia</span>
-                                <div class="payment-amount"><strong>$115.000</strong><span>c/u</span></div>
-                            </div>
-                            <div class="payment-option payment-credit">
-                                <span class="payment-label">Tarjeta de crédito</span>
-                                <div class="payment-amount"><strong>$159.000</strong><span>c/u</span></div>
-                                <span class="payment-installments">Hasta 6 cuotas sin interés</span>
-                                <span class="payment-note">Mediante Link de Pago de Mercado Pago (Tu Compra 100% Protegida)</span>
-                            </div>
-                            <div class="catalog-actions">
-                                <a href="archivos/StockCompletoDep3.pdf" download class="btn btn-main">Descargar PDF</a>
-                                <a href="archivos/StockCompletoDep3.pdf" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-outline-light" aria-label="Ver PDF del depósito 3 en otra pestaña">Ver PDF</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            </div></section>
+</div></section>
 
     
 
-    <section class="info-section" id="info">
-        <div class="container">
-            <h2 class="section-title">¿Por qué hay 3 catalogos diferentes?</h2>
-            <p class="section-text">
-                Trabajamos con 3 depositos diferentes, cada uno tiene sus modelos, talles y precios. <strong>Todos son calidad G5 de la mejor calidad</strong>
-            </p>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="info-box">
-                        <h4>Deposito 1 | Mega Liquidaciones</h4>
-                        <p>Modelos exclusivos a menos del costo, se liquidan por ultimos talles y unidades disponibles.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="info-box">
-                        <h4>Deposito 2 | Liquidaciones</h4>
-                        <p>Liquidaciones a excelentes precios, modelos exclusivos con gran variedad de talles disponibles.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="info-box">
-                        <h4>Deposito 3 | Stock mas completo del mercado</h4>
-                        <p>El stock mas completo con mas de 400 modelos diferentes y gran cantidad de
-                            talles disponibles en todos sus modelos, es un poco mas caro que los anteriores ya que no
-                            son liquidaciones.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="info-section" id="info"><div class="container">
+<details class="depot-explainer"><summary>¿Por qué hay tres catálogos diferentes?<span aria-hidden="true">+</span></summary>
+<div class="explainer-content"><p>Trabajamos con tres depósitos, cada uno con sus propios modelos, talles y precios. Todos son calidad G5.</p>
+<p><strong>DEP 1:</strong> últimas unidades y talles en Mega Liquidaciones. <strong>DEP 2:</strong> modelos exclusivos en liquidación. <strong>DEP 3:</strong> catálogo completo con más de 400 modelos.</p></div></details>
+</div></section>
 
     <section class="trust-section">
         <div class="container trust-panel">
@@ -385,6 +563,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
         </div>
     </section>
 
+    </main>
     <footer>
         <div class="container">
             © 2026 @importadoreszonaoesteoficial | Todos los derechos reservados.
@@ -396,6 +575,22 @@ footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--muted);f
                     </svg><span>WhatsApp</span></a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('izo-enter');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.hero h1, .hero-image, .catalog-intro, .depot-visual, .depot-content, .quantity-section, .trust-panel, .whatsapp-option').forEach(function (element) {observer.observe(element);});
+})();
+</script>
+
 </body>
 
 </html>
